@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comment Box</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        #comment-box { max-width: 400px; margin: auto; }
+        #comments { margin-top: 20px; }
+        .comment { border: 1px solid #ccc; padding: 10px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div id="comment-box">
+        <h2>Leave a Comment</h2>
+        <textarea id="comment-input" rows="4" cols="50"></textarea><br>
+        <button onclick="addComment()">Submit</button>
+        <div id="comments"></div>
+    </div>
+
+    <script>
+        function addComment() {
+            const commentInput = document.getElementById('comment-input');
+            const commentText = commentInput.value;
+            if (!commentText) return;
+
+            let comments = JSON.parse(localStorage.getItem('comments')) || [];
+            comments.push(commentText);
+            localStorage.setItem('comments', JSON.stringify(comments));
+            commentInput.value = '';
+            displayComments();
+        }
+
+        function displayComments() {
+            const commentsContainer = document.getElementById('comments');
+            commentsContainer.innerHTML = '';
+            let comments = JSON.parse(localStorage.getItem('comments')) || [];
+            comments.forEach(comment => {
+                const div = document.createElement('div');
+                div.classList.add('comment');
+                div.textContent = comment;
+                commentsContainer.appendChild(div);
+            });
+        }
+
+        window.onload = displayComments;
+    </script>
+</body>
+</html>
